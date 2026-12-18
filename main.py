@@ -15,7 +15,9 @@ EXCUSE = (
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as fh:
+        assert "\n" not in EXCUSE and "\r" not in EXCUSE, "entry must be a single line"
+        assert 1 <= len(EXCUSE) <= 160, "entry length must be 1-160 characters"
         fh.write(EXCUSE + "\n")
 
 
